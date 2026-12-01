@@ -1,6 +1,9 @@
 # OdtBundle
 
 [![CI](https://github.com/james2001/odtbundle/actions/workflows/ci.yml/badge.svg?branch=3.x)](https://github.com/james2001/odtbundle/actions/workflows/ci.yml)
+[![Latest Stable Version](https://img.shields.io/packagist/v/james2001/odtbundle)](https://packagist.org/packages/james2001/odtbundle)
+[![Total Downloads](https://img.shields.io/packagist/dt/james2001/odtbundle)](https://packagist.org/packages/james2001/odtbundle)
+[![License](https://img.shields.io/packagist/l/james2001/odtbundle)](LICENSE)
 
 Symfony bundle that fills ODT (OpenDocument Text) templates: variables, repeated
 segments and images, thanks to the [odtphp](https://github.com/james2001/odtphp) library.
@@ -66,24 +69,27 @@ class InvoiceController extends AbstractController
 }
 ```
 
-The factory is also available as the public `james2001_odt.factory` service. See
-the [odtphp README](https://github.com/james2001/odtphp) for every available method.
+odtphp 2.x expects UTF-8 strings in `setVars()`. The factory is also available as
+the public `james2001_odt.factory` service. See the
+[odtphp README](https://github.com/james2001/odtphp) for every available method.
 
 ## Upgrading from 2.x
 
 - PHP 8.1 and Symfony 6.4 are the new minimums, and `james2001/odtphp` 2.x is
-  required.
+  required. If your application ran on PHP 8.0 or older, it used odtphp 1.x:
+  `setVars()` now expects UTF-8 by default instead of ISO-8859-1.
 - The bundle class is now an `AbstractBundle` and is `final`: the
   `DependencyInjection\James2001OdtExtension` and `DependencyInjection\Configuration`
-  classes are gone. The `james2001_odt` configuration key, the
-  `james2001_odt.factory` service and the `Factory` autowiring alias don't change.
+  classes are gone. The `james2001_odt.factory` service and the `Factory`
+  autowiring alias don't change.
 
 ## Upgrading from 1.x
 
-First apply the 2.x notes above, then:
+Apply these changes, then the ones of "Upgrading from 2.x" above:
 
 - The ODT classes now come from `james2001/odtphp`: `\Odf` becomes `Odtphp\Odf` and
   `\Segment` becomes `Odtphp\Segment`. The methods are the same.
+- `setVars()` expects UTF-8 by default (cybermonde/odtphp expected ISO-8859-1).
 - `Factory::createOdtObject()` and `Factory::createSegment()` have typed arguments
   and return types.
 - The sources moved to `src/`, and `Resources/config/services.xml` is gone: the
