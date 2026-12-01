@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace James2001\Bundle\OdtBundle\Tests\Functional;
 
 use James2001\Bundle\OdtBundle\Factory;
@@ -9,10 +11,7 @@ use James2001\Bundle\OdtBundle\Factory;
  */
 class FactoryConsumer
 {
-    public $factory;
-
-    public function __construct(Factory $factory)
+    public function __construct(public readonly Factory $factory)
     {
-        $this->factory = $factory;
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace James2001\Bundle\OdtBundle\Tests\Functional;
 
 use James2001\Bundle\OdtBundle\Factory;

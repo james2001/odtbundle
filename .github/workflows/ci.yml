@@ -12,12 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { php: '7.2', symfony: '4.4.*', lowest: true }
-          - { php: '7.4', symfony: '5.4.*' }
-          - { php: '8.0', symfony: '4.4.*' }
-          - { php: '8.1', symfony: '5.4.*' }
-          - { php: '8.4', symfony: '5.4.*' }
-          - { php: '8.6', symfony: '5.4.*' }
+          - { php: '8.1', symfony: '6.4.*', lowest: true }
+          - { php: '8.2', symfony: '7.4.*' }
+          - { php: '8.4', symfony: '8.*' }
+          - { php: '8.5', symfony: '7.4.*' }
+          - { php: '8.6', symfony: '8.*' }
     steps:
       - uses: actions/checkout@v5
 
@@ -32,8 +31,6 @@ jobs:
 
       - name: Install dependencies
         run: |
-          # Symfony 4.4 is EOL and has security advisories: allow it for the test run.
-          composer config policy.advisories.block false
           composer require --no-update --no-interaction "symfony/config:${{ matrix.symfony }}" "symfony/dependency-injection:${{ matrix.symfony }}" "symfony/http-kernel:${{ matrix.symfony }}" "symfony/framework-bundle:${{ matrix.symfony }}"
           composer update --no-interaction --no-progress ${{ matrix.lowest && '--prefer-lowest' || '' }}
 

@@ -1,6 +1,6 @@
 # OdtBundle
 
-[![CI](https://github.com/james2001/odtbundle/actions/workflows/ci.yml/badge.svg?branch=2.x)](https://github.com/james2001/odtbundle/actions/workflows/ci.yml)
+[![CI](https://github.com/james2001/odtbundle/actions/workflows/ci.yml/badge.svg?branch=3.x)](https://github.com/james2001/odtbundle/actions/workflows/ci.yml)
 
 Symfony bundle that fills ODT (OpenDocument Text) templates: variables, repeated
 segments and images, thanks to the [odtphp](https://github.com/james2001/odtphp) library.
@@ -9,15 +9,14 @@ segments and images, thanks to the [odtphp](https://github.com/james2001/odtphp)
 
 | Bundle | Branch | PHP           | Symfony       | ODT library                         |
 |--------|--------|---------------|---------------|-------------------------------------|
-| 3.x    | `3.x`  | 8.1+          | 6.4, 7.x, 8.x | `james2001/odtphp` 2.x              |
-| **2.x**| `2.x`  | 7.2.5 – 8.x   | 4.4, 5.4      | `james2001/odtphp` 1.x or 2.x       |
+| **3.x**| `3.x`  | 8.1+          | 6.4, 7.x, 8.x | `james2001/odtphp` 2.x              |
+| 2.x    | `2.x`  | 7.2.5 – 8.x   | 4.4, 5.4      | `james2001/odtphp` 1.x or 2.x       |
 | 1.x    | `1.x`  | 5.3.3 – 7.4   | 2.3 – 3.4     | `cybermonde/odtphp` 1.x             |
 
 You don't have to pick by hand: `composer require james2001/odtbundle` installs
 the newest version compatible with your PHP and Symfony versions.
 
-This branch (2.x) targets Symfony 4.4 and 5.4 applications. It only receives
-fixes: new features go to 3.x.
+This branch (3.x) is the active one, for Symfony 6.4, 7.x and 8.x applications.
 
 ## Installation
 
@@ -70,7 +69,18 @@ class InvoiceController extends AbstractController
 The factory is also available as the public `james2001_odt.factory` service. See
 the [odtphp README](https://github.com/james2001/odtphp) for every available method.
 
+## Upgrading from 2.x
+
+- PHP 8.1 and Symfony 6.4 are the new minimums, and `james2001/odtphp` 2.x is
+  required.
+- The bundle class is now an `AbstractBundle` and is `final`: the
+  `DependencyInjection\James2001OdtExtension` and `DependencyInjection\Configuration`
+  classes are gone. The `james2001_odt` configuration key, the
+  `james2001_odt.factory` service and the `Factory` autowiring alias don't change.
+
 ## Upgrading from 1.x
+
+First apply the 2.x notes above, then:
 
 - The ODT classes now come from `james2001/odtphp`: `\Odf` becomes `Odtphp\Odf` and
   `\Segment` becomes `Odtphp\Segment`. The methods are the same.

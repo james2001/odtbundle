@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace James2001\Bundle\OdtBundle;
 
 use Odtphp\Odf;
@@ -11,8 +13,8 @@ use Odtphp\Segment;
 class Factory
 {
     /**
-     * @param string $filename path to the ODT template
-     * @param array  $config   odtphp options (DELIMITER_LEFT, DELIMITER_RIGHT, PATH_TO_TMP, ZIP_PROXY)
+     * @param string               $filename path to the ODT template
+     * @param array<string, mixed> $config   odtphp options (DELIMITER_LEFT, DELIMITER_RIGHT, PATH_TO_TMP, ZIP_PROXY)
      */
     public function createOdtObject(string $filename, array $config = []): Odf
     {
