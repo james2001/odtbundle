@@ -1,9 +1,12 @@
 # OdtBundle
 
 [![CI](https://github.com/james2001/odtbundle/actions/workflows/ci.yml/badge.svg?branch=1.x)](https://github.com/james2001/odtbundle/actions/workflows/ci.yml)
+[![Latest Stable Version](https://img.shields.io/packagist/v/james2001/odtbundle)](https://packagist.org/packages/james2001/odtbundle)
+[![Total Downloads](https://img.shields.io/packagist/dt/james2001/odtbundle)](https://packagist.org/packages/james2001/odtbundle)
+[![License](https://img.shields.io/packagist/l/james2001/odtbundle)](LICENSE)
 
 Symfony bundle that fills ODT (OpenDocument Text) templates: variables, repeated
-segments and images, thanks to the [odtphp](https://github.com/james2001/odtphp) library.
+segments and images, thanks to the [cybermonde/odtphp](https://github.com/cybermonde/odtphp) library.
 
 ## Which version should I use?
 
@@ -58,6 +61,9 @@ $odf->saveToDisk('/path/to/result.odt');
 // or send it to the browser:
 $odf->exportAsAttachedFile('result.odt');
 ```
+
+odtphp converts the values from ISO-8859-1 by default: for UTF-8 strings, pass
+`'UTF-8'` as the fourth argument, e.g. `$odf->setVars('title', $title, true, 'UTF-8')`.
 
 The factory is also available for autowiring (Symfony 3.3+) as
 `James2001\Bundle\OdtBundle\Factory`.
