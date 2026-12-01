@@ -1,7 +1,7 @@
-<!-- phpunit.xml.dist -->
-<phpunit bootstrap="bootstrap.php">
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" colors="true">
     <testsuites>
-        <testsuite name="ExcelBundle Test Suite">
+        <testsuite name="OdtBundle Test Suite">
             <directory>./Tests</directory>
         </testsuite>
     </testsuites>

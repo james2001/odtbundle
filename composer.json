@@ -1,28 +1,31 @@
 {
     "name": "james2001/odtbundle",
-    "description": "This is a Symfony2 Bundle, thanks to the Odtphp library",
+    "type": "symfony-bundle",
+    "description": "Symfony bundle to fill ODT (OpenDocument Text) templates with the odtphp library",
+    "keywords": ["odt", "opendocument", "odtphp", "template", "symfony", "bundle"],
+    "homepage": "https://github.com/james2001/odtbundle",
+    "license": "MIT",
     "authors": [
         {
             "name": "Rathgeber Stephane",
             "email": "stephane.rathgber+odtbundle@gmail.com"
         }
     ],
-    "keywords": ["odt", "symfony2", "bundle"],
-    "license": "MIT",
     "require": {
-        "php": ">=5.3.2",
-        "symfony/framework-bundle": "~2.1",
-        "cybermonde/odtphp": "~1.3"
+        "php": "^5.3.3 || ^7.0",
+        "cybermonde/odtphp": "^1.3",
+        "symfony/config": "^2.3 || ^3.0",
+        "symfony/dependency-injection": "^2.3 || ^3.0",
+        "symfony/http-kernel": "^2.3 || ^3.0"
     },
     "require-dev": {
-        "phpunit/PHPUnit": "~4.6",
-        "symfony/class-loader": "~2.1",
-        "symfony/validator": "~2.1",
-        "symfony/browser-kit": "~2.1",
-        "sensio/framework-extra-bundle": "~2.1"
+        "phpunit/phpunit": "^4.8.36 || ^5.7 || ^6.5 || ^7.5"
     },
     "autoload": {
-        "psr-0": { "James2001\\Bundle\\OdtBundle": "" }
+        "psr-4": { "James2001\\Bundle\\OdtBundle\\": "" },
+        "exclude-from-classmap": ["/Tests/"]
     },
-    "target-dir": "James2001/Bundle/OdtBundle"
+    "autoload-dev": {
+        "psr-4": { "James2001\\Bundle\\OdtBundle\\Tests\\": "Tests/" }
+    }
 }
