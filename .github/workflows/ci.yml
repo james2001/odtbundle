@@ -6,24 +6,25 @@ on:
 
 jobs:
   tests:
-    name: PHP ${{ matrix.php }} / Symfony ${{ matrix.symfony }}
+    name: PHP ${{ matrix.php }} / Symfony ${{ matrix.symfony }}${{ matrix.lowest && ' (lowest)' || '' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { php: '5.3', symfony: '2.3.*' }
-          - { php: '5.6', symfony: '2.8.*' }
-          - { php: '7.0', symfony: '3.4.*' }
-          - { php: '7.4', symfony: '2.8.*' }
-          - { php: '7.4', symfony: '3.4.*' }
+          - { php: '7.2', symfony: '4.4.*', lowest: true }
+          - { php: '7.4', symfony: '5.4.*' }
+          - { php: '8.0', symfony: '4.4.*' }
+          - { php: '8.1', symfony: '5.4.*' }
+          - { php: '8.4', symfony: '5.4.*' }
+          - { php: '8.6', symfony: '5.4.*' }
     steps:
       - uses: actions/checkout@v5
 
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: zip
+          extensions: zip, mbstring
           coverage: none
 
       - name: Validate composer.json
@@ -31,10 +32,10 @@ jobs:
 
       - name: Install dependencies
         run: |
-          # Symfony 2/3 are EOL and have security advisories: allow them for the test run.
-          composer config policy.advisories.block false || true
-          composer require --no-update --no-interaction "symfony/config:${{ matrix.symfony }}" "symfony/dependency-injection:${{ matrix.symfony }}" "symfony/http-kernel:${{ matrix.symfony }}"
-          composer update --no-interaction --no-progress
+          # Symfony 4.4 is EOL and has security advisories: allow it for the test run.
+          composer config policy.advisories.block false
+          composer require --no-update --no-interaction "symfony/config:${{ matrix.symfony }}" "symfony/dependency-injection:${{ matrix.symfony }}" "symfony/http-kernel:${{ matrix.symfony }}" "symfony/framework-bundle:${{ matrix.symfony }}"
+          composer update --no-interaction --no-progress ${{ matrix.lowest && '--prefer-lowest' || '' }}
 
       - name: Run tests
         run: vendor/bin/phpunit
