@@ -1,6 +1,9 @@
 # OdtBundle
 
 [![CI](https://github.com/james2001/odtbundle/actions/workflows/ci.yml/badge.svg?branch=2.x)](https://github.com/james2001/odtbundle/actions/workflows/ci.yml)
+[![Latest Stable Version](https://img.shields.io/packagist/v/james2001/odtbundle)](https://packagist.org/packages/james2001/odtbundle)
+[![Total Downloads](https://img.shields.io/packagist/dt/james2001/odtbundle)](https://packagist.org/packages/james2001/odtbundle)
+[![License](https://img.shields.io/packagist/l/james2001/odtbundle)](LICENSE)
 
 Symfony bundle that fills ODT (OpenDocument Text) templates: variables, repeated
 segments and images, thanks to the [odtphp](https://github.com/james2001/odtphp) library.
@@ -70,10 +73,22 @@ class InvoiceController extends AbstractController
 The factory is also available as the public `james2001_odt.factory` service. See
 the [odtphp README](https://github.com/james2001/odtphp) for every available method.
 
+### Charset
+
+`setVars()` doesn't expect the same charset with every odtphp version: odtphp 2.x
+(installed on PHP 8.1+) expects UTF-8, odtphp 1.x (older PHP) expects ISO-8859-1.
+Pass the charset to get the same result everywhere:
+
+```php
+$odf->setVars('title', $title, true, 'UTF-8');
+```
+
 ## Upgrading from 1.x
 
 - The ODT classes now come from `james2001/odtphp`: `\Odf` becomes `Odtphp\Odf` and
   `\Segment` becomes `Odtphp\Segment`. The methods are the same.
+- On PHP 8.1+, odtphp 2.x is installed and `setVars()` expects UTF-8 by default
+  instead of ISO-8859-1 (see "Charset" above).
 - `Factory::createOdtObject()` and `Factory::createSegment()` have typed arguments
   and return types.
 - The sources moved to `src/`, and `Resources/config/services.xml` is gone: the
